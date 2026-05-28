@@ -1,0 +1,4 @@
+[
+  { "planId": "F0032580888OMNI500MREG2024",  "name": "500 Mbps Internet", "priceCents": 5000 },
+  { "planId": "F0032580888OMNI1000MREG2024", "name": "1 Gbps Internet",   "priceCents": 7000 }
+]

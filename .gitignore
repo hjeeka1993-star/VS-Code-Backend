@@ -1,0 +1,9 @@
+# Build artifacts
+/bin/
+*.exe
+
+# Local logs
+*.log
+
+# Go test/coverage output
+*.out
