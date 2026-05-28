@@ -4,10 +4,9 @@ import "fmt"
 
 // allowedTransitions encodes the order state machine: from each status, which
 // next statuses are legal. This is the single source of truth for the lifecycle
-// PENDING -> VALIDATED -> SCHEDULED -> HANDED_OFF.
+// PENDING -> SCHEDULED -> HANDED_OFF.
 var allowedTransitions = map[OrderStatus][]OrderStatus{
-	StatusPending:   {StatusValidated, StatusScheduled},
-	StatusValidated: {StatusScheduled},
+	StatusPending:   {StatusScheduled},
 	StatusScheduled: {StatusHandedOff},
 	StatusHandedOff: {},
 }

@@ -34,7 +34,7 @@ create table orders (
   address_id    uuid not null references addresses(id),
   plan_id       text not null references plans(plan_id),
   agent_id      text not null references agents(agent_id),
-  status        text not null,             -- PENDING | VALIDATED | SCHEDULED | HANDED_OFF
+  status        text not null,             -- PENDING | SCHEDULED | HANDED_OFF
   fulfillment   jsonb,                     -- slot, region, special instructions
   created_at    timestamptz not null default now(),
   updated_at    timestamptz not null default now()

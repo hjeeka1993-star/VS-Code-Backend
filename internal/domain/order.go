@@ -11,7 +11,6 @@ type OrderStatus string
 
 const (
 	StatusPending   OrderStatus = "PENDING"
-	StatusValidated OrderStatus = "VALIDATED"
 	StatusScheduled OrderStatus = "SCHEDULED"
 	StatusHandedOff OrderStatus = "HANDED_OFF"
 )

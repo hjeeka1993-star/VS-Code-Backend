@@ -99,6 +99,18 @@ func main() {
 func handleOrderCreated(ctx context.Context, st *store.Store, pub *events.Publisher, logger *slog.Logger, evt events.OrderCreated, slaSeconds int) error {
 	logger.Info("processing order.created", "order_id", evt.OrderID, "customer_id", evt.CustomerID)
 
+	// Idempotency: Kafka delivery is at-least-once, so a worker restart or
+	// consumer rebalance can redeliver this event. If we already created a case
+	// for this order, the whole handler ran before — skip to avoid duplicate
+	// cases and work orders.
+	if existing, err := st.ListCases(ctx, "", "", evt.OrderID); err != nil {
+		return fmt.Errorf("check existing case: %w", err)
+	} else if len(existing) > 0 {
+		logger.Info("case already exists for order; skipping redelivered event",
+			"order_id", evt.OrderID, "case_id", existing[0].ID)
+		return nil
+	}
+
 	// 1) Create the follow-up case.
 	caseID := fmt.Sprintf("CASE-%06d", rand.Intn(900000)+100000)
 	queueID := cases.RouteByMarket(ctx, st, "") // Phase 1 -> "default"
